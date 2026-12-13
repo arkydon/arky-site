@@ -1,14 +1,13 @@
 ---
 title: What I like
 ---
-
 <div class = what-i-like>
 
-- neobrutalist design
+- neobrutalist, whimsical, semi minimalistic design
 - knitted sweaters, hoodies, tees, flannel shirts
 - rice dishes, milk drinks
 - retrofuturism, surrealism, dreamcore, space fantasy, cosmic surrealism art
-- pop music, EDM, pop rock
+- pop, dance, EDM, pop rock
 - text posts, memes, captioned images I can relate to
 - HIMYM
 - interesting looking rocks
