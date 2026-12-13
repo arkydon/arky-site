@@ -1,0 +1,243 @@
+media:
+  input: static/uploads
+  output: /uploads
+
+content:
+  - name: blog-general
+    label: Blog — General
+    type: collection
+    path: content/blog/general
+    format: yaml-frontmatter
+    exclude: [_index.md]
+    filename: "{primary}.md"
+    view:
+      fields: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: description
+        label: Description
+        type: text
+      - name: extra
+        label: Options
+        type: object
+        fields:
+          - name: show_toc
+            label: Show Table of Contents
+            type: boolean
+      - name: body
+        label: Content
+        type: code
+        options:
+          language: markdown
+
+  - name: blog-tech
+    label: Blog — Tech
+    type: collection
+    path: content/blog/tech
+    format: yaml-frontmatter
+    exclude: [_index.md]
+    filename: "{primary}.md"
+    view:
+      fields: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: description
+        label: Description
+        type: text
+      - name: extra
+        label: Options
+        type: object
+        fields:
+          - name: show_toc
+            label: Show Table of Contents
+            type: boolean
+      - name: body
+        label: Content
+        type: code
+        options:
+          language: markdown
+
+  - name: blog-links
+    label: Blog — Links
+    type: collection
+    path: content/blog/links
+    format: yaml-frontmatter
+    exclude: [_index.md]
+    filename: "{primary}.md"
+    view:
+      fields: [title, date]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: aliases
+        type: string
+        list: true
+        hidden: true
+      - name: extra
+        label: Options
+        type: object
+        fields:
+          - name: show_toc
+            label: Show Table of Contents
+            type: boolean
+      - name: body
+        label: Content
+        type: code
+        options:
+          language: markdown
+
+  - name: media-music
+    label: Media — Music
+    type: collection
+    path: content/media/music
+    format: yaml-frontmatter
+    exclude: [_index.md]
+    filename: "{primary}.md"
+    view:
+      fields: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: body
+        label: Content
+        type: code
+        options:
+          language: markdown
+
+  - name: notes-lists
+    label: Notes — Lists
+    type: collection
+    path: content/notes/lists
+    format: yaml-frontmatter
+    exclude: [_index.md]
+    filename: "{primary}.md"
+    view:
+      fields: [title]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: Content
+        type: code
+        options:
+          language: markdown
+
+  - name: now
+    label: Notes — Now
+    type: file
+    path: content/notes/now/index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: body
+        label: Content
+        type: code
+        options:
+          language: markdown
+
+  - name: about
+    label: Notes — About
+    type: file
+    path: content/notes/about/index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: body
+        label: Content
+        type: code
+        options:
+          language: markdown
+
+  - name: blogroll
+    label: Notes — Blogroll
+    type: file
+    path: content/notes/blogroll/index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: aliases
+        type: string
+        list: true
+        hidden: true
+      - name: extra
+        label: Options
+        type: object
+        fields:
+          - name: show_toc
+            label: Show Table of Contents
+            type: boolean
+      - name: body
+        label: Content
+        type: code
+        options:
+          language: markdown
+
+  - name: colophon
+    label: Notes — Colophon
+    type: file
+    path: content/notes/colophon/index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: body
+        label: Content
+        type: code
+        options:
+          language: markdown
+
+  - name: changelog
+    label: Notes — Changelog
+    type: file
+    path: content/notes/changelog/changelog.yaml
+    format: yaml
+    list: true
+    fields:
+      - name: date
+        label: Date
+        type: string
+        required: true
+      - name: changes
+        label: Changes
+        type: string
+        list: true
