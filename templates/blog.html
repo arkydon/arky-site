@@ -26,4 +26,14 @@
             {% endfor %}
         </ul>
     </div>
+
+    {% set links = get_section(path="blog/links/_index.md") %}
+    <div class="blog-list card">
+        <h2>{{ links.title }}</h2>
+        <ul>
+            {% for page in links.pages %}
+                <li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
 {% endblock content %}

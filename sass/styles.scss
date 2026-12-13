@@ -214,14 +214,6 @@ nav {
             }
         }
 
-        &[href*="web"] {
-            color: var(--ink-amber);
-            &:active {
-                background-color: var(--ink-amber);
-                color: #ffffff;
-            }
-        }
-
         /* Active Navigation Pill */
         &.active {
             font-weight: 700;

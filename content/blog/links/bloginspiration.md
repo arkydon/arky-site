@@ -1,5 +1,6 @@
 ---
 title : A list of blog posts that talk about why you should have a blog or personal website.
+aliases: ["/web/links/bloginspiration/"]
 ---
 
 - [Write for yourself](https://samhawken.bearblog.dev/write-for-yourself/)

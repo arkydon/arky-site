@@ -1,5 +1,6 @@
 ---
 title: Blogroll
+aliases: ["/web/blogroll/"]
 extra:
     show_toc: true
 ---

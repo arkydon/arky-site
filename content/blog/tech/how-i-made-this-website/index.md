@@ -31,5 +31,5 @@ Getting the exact design I wanted was hard at first because the way the colors l
 {% </box> %}
 
 {% <box type="blue"> %}
-I compiled a list of blog articles that might inspire you to make your own personal website or blog [here](/web/links/bloginspiration/)
+I compiled a list of blog articles that might inspire you to make your own personal website or blog [here](/blog/links/bloginspiration/)
 {% </box> %}

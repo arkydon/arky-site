@@ -1,5 +1,6 @@
 ---
 title : Cool websites
+aliases: ["/web/links/cool-links/"]
 extra:
     show_toc: true
 ---

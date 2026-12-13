@@ -14,18 +14,18 @@ I had manually done a hundred designs that were ugly or not perfect. I decided t
 content/
 ├─ blog/
 │  ├─ tech/
-│  └─ general/
+│  ├─ general/
+│  └─ links/
 ├─ media/
 │  ├─ photos/
 │  └─ music/
-├─ notes/
-│  ├─ about/
-│  ├─ now/
-│  ├─ changelog/
-│  └─ lists/
-└─ web/
+└─ notes/
+   ├─ about/
    ├─ blogroll/
-   └─ links/
+   ├─ now/
+   ├─ changelog/
+   ├─ colophon/
+   └─ lists/
 ```
 
 ---

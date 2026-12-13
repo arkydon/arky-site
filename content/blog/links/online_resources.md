@@ -1,5 +1,6 @@
 ---
 title : Online Resources
+aliases: ["/web/links/online-resources/"]
 date : 2021-08-11
 extra:
     show_toc: true
