@@ -1,9 +1,10 @@
 ---
-title : "Apps that I use on my phone"
-date : 2026-3-11
+title: Apps that I use on my phone
+date: 2026-03-11
+extra:
+  show_toc: false
 ---
-
-- Smart launcher - Customisable **home launcher** + I can paste any images to the homescreen (like stickers)
+- Smart launcher - Customisable **home launcher**. Lets me paste any sticker image freely anywhere on the homescreens.
 
 - MiXplorer - Very light, small, ad-free, feature packed **file manager**
 
