@@ -1,6 +1,6 @@
 +++
-title = "List of blog posts"
+title = "Links"
 sort_by = "none"
-template = "blog.html"
+render = false
 page_template = "blog-page.html"
 +++

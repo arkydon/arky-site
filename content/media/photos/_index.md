@@ -1,6 +1,6 @@
 +++
 title = "Photos"
 sort_by = "date"
-template = "blog.html"
+render = false
 page_template = "blog-page.html"
 +++

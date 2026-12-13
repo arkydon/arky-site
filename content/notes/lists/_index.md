@@ -1,5 +1,5 @@
 +++
 title = "Lists"
-template = "blog.html"
+render = false
 page_template = "blog-page.html"
 +++
