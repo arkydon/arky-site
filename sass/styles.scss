@@ -551,6 +551,29 @@ time.blog-list-date {
         margin-bottom: 0.75rem;
     }
 
+    .notes-row {
+        display: flex;
+        align-items: baseline;
+        gap: 0.65rem;
+        padding: 0.25rem 0;
+
+        .notes-list-item {
+            display: inline-block;
+            flex-shrink: 0;
+            padding: 0.35rem 0.75rem;
+            margin: 0;
+        }
+    }
+
+    .notes-list-desc {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        line-height: 1.45;
+        color: var(--text-muted);
+        flex: 1;
+        min-width: 0;
+    }
+
     .notes-list-title {
         font-family: var(--font-mono);
         font-size: 0.8rem;
