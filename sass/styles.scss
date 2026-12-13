@@ -1,11 +1,10 @@
 /* ==========================================================================
-   ARKYS CORNER — I have already done a hundred css redesigns from scratch and didn't like them or I got bored
-    but this one was done with the help of Gemini.
-   I only used AI for the (CSS) design and also shortcode to components but 
+   ARKYS CORNER — I have done a hundred css redesigns from scratch and I am currently trying one with the help of Gemini AI.
+   I only use AI for the (CSS) design and components but 
    NEVER the content of this website.
 
    MINIMAL MULTI-COLOR EDITORIAL THEME
-   Inspired by clean, warm paper aesthetic with colorful ink accents.
+   Inspired by clean, warm paper aesthetic with colorful ink accents (Thats what gemini called it).
    ========================================================================== */
 
 @use "variables";
@@ -319,7 +318,7 @@ main {
 
     /* Hello — Heading */
     &::before {
-        content: "Hello —";
+        content: "Hello!";
         display: block;
         font-family: var(--font-display);
         font-size: 1.75rem;
