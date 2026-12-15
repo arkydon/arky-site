@@ -1,8 +1,11 @@
 ---
-title : A list of blog posts that talk about why you should have a blog or personal website.
-aliases: ["/web/links/bloginspiration/"]
+title: Articles which inspired me to make a personal website
+date: 2026-12-15
+aliases:
+  - /web/links/bloginspiration/
+extra:
+  show_toc: false
 ---
-
 - [Write for yourself](https://samhawken.bearblog.dev/write-for-yourself/)
 - [Blog what you like](https://brandons-journal.com/blog-what-you-like/)
 - [Your Own Corner of the Internet](https://sheepdev.xyz/blog/your-own-corner-of-the-internet/)
