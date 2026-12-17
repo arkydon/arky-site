@@ -316,18 +316,6 @@ main {
     //border-image: linear-gradient(180deg, var(--ink-blue) 0%, var(--ink-green) 33%, var(--ink-amber) 66%, var(--ink-purple) 100%) 1;
     //border-radius: 0 var(--card-radius) var(--card-radius) 0;
 
-    /* Hello — Heading */
-    &::before {
-        content: "Hello!";
-        display: block;
-        font-family: var(--font-display);
-        font-size: 1.75rem;
-        font-weight: 700;
-        color: var(--h-color);
-        margin-bottom: 0.85rem;
-        letter-spacing: -0.02em;
-    }
-
     /* Drop-cap on first letter */
     p:first-of-type::first-letter {
         font-family: var(--font-display);
@@ -1065,8 +1053,9 @@ details.favourite {
 }
 
 .thought-body {
-    font-size: 0.98rem;
-    line-height: 1.6;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    //line-height: 1.6;
     color: var(--body-font-color);
 
     code {
