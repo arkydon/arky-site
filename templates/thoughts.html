@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set raw_thoughts = load_data(path="content/notes/thoughts/thoughts.yaml") -%}
+{%- set thoughts_data = raw_thoughts | sort(attribute="date") | reverse -%}
+
+{# Collect unique tags and count starred items #}
+{%- set_global tag_bag = "" -%}
+{%- set_global starred_count = 0 -%}
+{%- for thought in thoughts_data -%}
+    {%- if thought.star -%}
+        {%- set_global starred_count = starred_count + 1 -%}
+    {%- endif -%}
+    {%- if thought.tags -%}
+        {%- for tag in thought.tags -%}
+            {%- set token = "|" ~ tag ~ "|" -%}
+            {%- if token not in tag_bag -%}
+                {%- set_global tag_bag = tag_bag ~ token -%}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- set all_tags = tag_bag | split(pat="|") | sort -%}
+
+<section class="thoughts-page">
+    <div class="thoughts-header">
+        <h2 class="title">{{ page.title }}</h2>
+        {% if page.content %}
+            <div class="thoughts-intro">{{ page.content | safe }}</div>
+        {% endif %}
+
+        {% if thoughts_data | length > 0 %}
+        <div class="thoughts-filters" role="toolbar" aria-label="Filter thoughts">
+            <button type="button" class="filter-pill is-active" data-filter="all">
+                all <span class="filter-count">{{ thoughts_data | length }}</span>
+            </button>
+            {% if starred_count > 0 %}
+            <button type="button" class="filter-pill filter-pill-star" data-filter="starred">
+                ★ starred <span class="filter-count">{{ starred_count }}</span>
+            </button>
+            {% endif %}
+            {% for tag in all_tags %}
+            {% if tag != "" %}
+            <button type="button" class="filter-pill" data-filter="tag" data-tag="{{ tag }}">
+                #{{ tag }}
+            </button>
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="thoughts-stream" id="thoughts-stream">
+        {% for show_starred in [true, false] %}
+            {% for thought in thoughts_data %}
+                {% set is_starred = thought.star | default(value=false) %}
+                {% if is_starred == show_starred %}
+                <article
+                    class="card thought-card{% if is_starred %} is-starred{% endif %}"
+                    data-starred="{% if is_starred %}true{% else %}false{% endif %}"
+                    data-tags="{% if thought.tags %}{{ thought.tags | join(sep=',') }}{% endif %}"
+                >
+                    <div class="thought-meta">
+                        {% if thought.date %}
+                        <time class="thought-date" datetime="{{ thought.date }}">{{ thought.date | date(format="%b %d, %Y") }}</time>
+                        {% endif %}
+                        {% if is_starred %}
+                        <span class="thought-star" title="Important thought" aria-label="Important thought">★</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="thought-body">
+                        {{ thought.text | markdown(inline=true) | safe }}
+                    </div>
+
+                    {% if thought.tags and thought.tags | length > 0 %}
+                    <div class="thought-tags">
+                        {% for tag in thought.tags %}
+                        <button type="button" class="thought-tag" data-tag="{{ tag }}">#{{ tag }}</button>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </article>
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+    </div>
+
+    <p class="thoughts-empty" id="thoughts-empty" hidden>No thoughts match that filter.</p>
+</section>
+{% endblock content %}
+
+{% block extra_scripts %}
+<script>
+(() => {
+    const stream = document.getElementById("thoughts-stream");
+    const emptyMsg = document.getElementById("thoughts-empty");
+    const filterButtons = Array.from(document.querySelectorAll(".thoughts-filters .filter-pill"));
+    if (!stream || !filterButtons.length) return;
+
+    const cards = Array.from(stream.querySelectorAll(".thought-card"));
+    let activeMode = "all";
+    let activeTag = "";
+
+    function applyFilter(mode, tag = "") {
+        if (mode === "tag" && activeMode === "tag" && activeTag === tag) {
+            mode = "all";
+            tag = "";
+        }
+        activeMode = mode;
+        activeTag = tag;
+
+        filterButtons.forEach((btn) => {
+            const btnMode = btn.dataset.filter;
+            const btnTag = btn.dataset.tag || "";
+            const isActive = mode === "tag" ? (btnMode === "tag" && btnTag === tag) : btnMode === mode;
+            btn.classList.toggle("is-active", isActive);
+        });
+
+        let visibleCount = 0;
+        cards.forEach((card) => {
+            const isStarred = card.dataset.starred === "true";
+            const tags = (card.dataset.tags || "").split(",").filter(Boolean);
+            const show =
+                mode === "all" ||
+                (mode === "starred" && isStarred) ||
+                (mode === "tag" && tags.includes(tag));
+
+            card.hidden = !show;
+            if (show) visibleCount += 1;
+        });
+
+        if (emptyMsg) {
+            emptyMsg.hidden = visibleCount > 0;
+        }
+    }
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            applyFilter(btn.dataset.filter, btn.dataset.tag || "");
+        });
+    });
+
+    stream.addEventListener("click", (event) => {
+        const tagBtn = event.target.closest(".thought-tag");
+        if (!tagBtn) return;
+        applyFilter("tag", tagBtn.dataset.tag || "");
+    });
+})();
+</script>
+{% endblock extra_scripts %}

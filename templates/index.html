@@ -6,6 +6,8 @@
     <p>Welcome to my "<i style="color: var(--ink-pink);">little corner of the internet</i>". </p> <!--This is a space where I share my thoughts, ideas, interests and also some cool things I find on the web.-->
     <p>Read my <a href="/blog/">blog posts</a>.
 		<br/>
+		Read my <a href="/notes/thoughts/">miniblog</a>.
+		<br/>
 		See what's <a href="/notes/changelog">new</a> in my website. 
 		<br/>
 		See how I <a href="/blog/tech/how-i-made-this-website/">made this website</a>. 
@@ -13,6 +15,31 @@
 		A little about <a href="/notes/about/">me.</a>
 	</p>
     <blockquote style="background-color: inherit;color:grey;padding:0;"><i>Dark mode disabled for now because it looked ugly.</i></blockquote>
+</div>
+
+{%- set raw_thoughts = load_data(path="content/notes/thoughts/thoughts.yaml") -%}
+{%- set sorted_thoughts = raw_thoughts | sort(attribute="date") | reverse -%}
+<div class="home-blog-list home-thoughts-list card">
+	<h1>Brief Thoughts</h1>
+
+	<ul>
+		{%- set_global shown_thoughts = 0 -%}
+		{% for thought in sorted_thoughts %}
+			{% if thought.star and shown_thoughts < 2 %}
+			{%- set_global shown_thoughts = shown_thoughts + 1 -%}
+			<li>
+				<div class="home-thought-text">{{ thought.text | markdown(inline=true) | safe }}</div>
+				{% if thought.date %}
+				<time class="blog-list-date">
+					{{ thought.date | date(format="%d %B %Y") }}
+				</time>
+				{% endif %}
+			</li>
+			{% endif %}
+		{% endfor %}
+	</ul>
+
+	<p class="btn-p"><a href="/notes/thoughts/" class="btn">More →</a></p>
 </div>
 
 <div class="home-blog-list card">

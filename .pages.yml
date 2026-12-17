@@ -241,3 +241,26 @@ content:
         label: Changes
         type: string
         list: true
+
+  - name: thoughts
+    label: Notes — Thoughts
+    type: file
+    path: content/notes/thoughts/thoughts.yaml
+    format: yaml
+    list: true
+    fields:
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: text
+        label: Thought
+        type: text
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: star
+        label: Star (Important)
+        type: boolean

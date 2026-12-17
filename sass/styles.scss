@@ -348,6 +348,13 @@ main {
         &:hover { text-decoration-color: var(--ink-orange); }
     }
 
+    a[href*="thoughts"] {
+        color: var(--ink-teal);
+        text-decoration: underline;
+        text-decoration-color: var(--ink-teal-border);
+        &:hover { text-decoration-color: var(--ink-teal); }
+    }
+
     a[href*="changelog"], a[href*="new"] {
         color: var(--ink-green);
         text-decoration: underline;
@@ -444,6 +451,40 @@ main {
                 &:hover {
                     color: var(--ink-purple);
                 }
+            }
+        }
+    }
+}
+
+.home-thoughts-list ul li {
+    &::before {
+        content: "★";
+        font-size: 0.9rem;
+        top: 1.28rem;
+        color: var(--ink-amber);
+    }
+
+    &:nth-child(n)::before {
+        color: var(--ink-amber);
+    }
+
+    .home-thought-text {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--body-font-color);
+
+        a {
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: inherit;
+            letter-spacing: normal;
+            color: var(--ink-blue);
+            text-decoration: underline;
+            text-decoration-color: var(--ink-blue-border);
+
+            &:hover {
+                color: var(--ink-blue);
+                text-decoration-color: var(--ink-blue);
             }
         }
     }
@@ -888,6 +929,216 @@ details.favourite {
         margin-top: 0.2rem;
         color: var(--body-font-color);
     }
+}
+
+/* --------------------------------------------------------------------------
+   Thoughts / Mini-Blog Cards (.thoughts-page, .thought-card)
+   -------------------------------------------------------------------------- */
+.thoughts-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.thoughts-header {
+    h2.title {
+        font-family: var(--font-display);
+        font-size: 2.25rem;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+        color: var(--h-color);
+        margin-top: 0;
+        margin-bottom: 0.45rem;
+    }
+
+    .thoughts-intro {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        line-height: 1.55;
+        color: var(--text-muted);
+
+        p {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.thoughts-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.15rem;
+
+    .filter-pill {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.25rem 0.72rem;
+        border-radius: 9999px;
+        border: 1px solid var(--border-color);
+        background: var(--card-bg-color);
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.16s ease;
+
+        .filter-count {
+            opacity: 0.7;
+            font-size: 0.68rem;
+        }
+
+        &:hover {
+            border-color: var(--ink-purple-border);
+            color: var(--ink-purple);
+            background: var(--ink-purple-bg);
+        }
+
+        &.is-active {
+            border-color: var(--ink-purple-border);
+            background: var(--ink-purple-bg);
+            color: var(--ink-purple);
+            font-weight: 700;
+        }
+
+        &.filter-pill-star {
+            &:hover,
+            &.is-active {
+                border-color: var(--ink-amber-border);
+                background: var(--ink-amber-bg);
+                color: var(--ink-amber);
+            }
+        }
+    }
+}
+
+.thoughts-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.thought-card.card {
+    padding: 1rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    &.is-starred {
+        background: color-mix(in srgb, var(--ink-amber) 5%, var(--card-bg-color));
+    }
+}
+
+.thought-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    line-height: 1.2;
+
+    .thought-date {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        letter-spacing: 0.02em;
+    }
+
+    .thought-star {
+        font-size: 0.9rem;
+        line-height: 1;
+        color: var(--ink-amber);
+        user-select: none;
+    }
+}
+
+.thought-body {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--body-font-color);
+
+    code {
+        font-family: var(--font-mono);
+        font-size: 0.86em;
+        background: var(--ink-blue-bg);
+        color: var(--ink-blue);
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        border: 1px solid var(--ink-blue-border);
+    }
+}
+
+.thought-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    margin-top: 0.1rem;
+
+    .thought-tag {
+        appearance: none;
+        font-family: var(--font-mono);
+        font-size: 0.69rem;
+        font-weight: 500;
+        padding: 0.12rem 0.52rem;
+        border-radius: 9999px;
+        border: 1px solid var(--border-color);
+        background: var(--body-bg-color);
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: transform 0.14s ease, filter 0.14s ease;
+
+        &:hover {
+            transform: translateY(-1px);
+            filter: brightness(0.97);
+        }
+
+        &:nth-child(5n+1) {
+            color: var(--ink-blue);
+            background: var(--ink-blue-bg);
+            border-color: var(--ink-blue-border);
+        }
+        &:nth-child(5n+2) {
+            color: var(--ink-purple);
+            background: var(--ink-purple-bg);
+            border-color: var(--ink-purple-border);
+        }
+        &:nth-child(5n+3) {
+            color: var(--ink-teal);
+            background: var(--ink-teal-bg);
+            border-color: var(--ink-teal-border);
+        }
+        &:nth-child(5n+4) {
+            color: var(--ink-pink);
+            background: var(--ink-pink-bg);
+            border-color: var(--ink-pink-border);
+        }
+        &:nth-child(5n+5) {
+            color: var(--ink-green);
+            background: var(--ink-green-bg);
+            border-color: var(--ink-green-border);
+        }
+    }
+}
+
+.thoughts-empty {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin: 0;
 }
 
 /* --------------------------------------------------------------------------
