@@ -1,21 +1,31 @@
-- date: "2026-12-17"
-  text: "Living your life not knowing what you want is worse than the sadness that comes from knowing what you want but also knowing you will never get it"
+- date: 2026-12-17
+  text: >-
+    Living your life not knowing what you want is worse than the sadness that
+    comes from knowing what you want but also knowing you will never get it
   tags:
     - personal
     - life
   star: true
-
-- date: "2026-12-15"
-  text: "When the songs are good but too connected to memories so terrible that I can't listen to them without those memories coming back to me"
+- date: 2026-12-15
+  text: >-
+    When the songs are good but connected to terrible memories so I can't listen
+    to them without these memories coming back to me
   tags:
     - personal
     - memories
     - childhood
   star: false
-
-- date: "2026-12-12"
-  text: "Why do I learn about things that could have helped me 20 years ago but don't do much for me now. WTF."
+- date: 2026-12-12
+  text: >-
+    Why do I learn about things that could have helped me 20 years ago but don't
+    do much for me now. WTF.
   tags:
     - personal
     - life
   star: true
+- date: 2026-12-18
+  text: A lot of hope and a bit of delusion
+  tags:
+    - life
+    - personal
+  star: false
