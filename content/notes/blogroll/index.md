@@ -1,10 +1,10 @@
 ---
 title: Blogroll
-aliases: ["/web/blogroll/"]
+aliases:
+  - /web/blogroll/
 extra:
-    show_toc: true
+  show_toc: true
 ---
-
 ### Beautiful blogs
 
 > Some blogs and personal websites that look really good
@@ -15,6 +15,7 @@ extra:
 * [Frills](https://frills.dev/)
 * [Simon Collison](https://colly.com/)
 * [Jacob Leech](https://jacobleech.com/)
+* [Online Goddess](https://onlinegoddess.net/)
 
 ### Personal
 * [Frills](https://frills.dev/blog/)
